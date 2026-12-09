@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt-BR">
 
@@ -195,17 +194,165 @@
                     </div>
 
 
-                    <!-- Fotografia principal -->
+                    <!-- Carrossel de produtos -->
 
                     <div class="hero-visual">
 
-                        <div class="hero-photo-placeholder">
+                        <div
+                            class="hero-carousel"
+                            id="heroCarousel"
+                            role="region"
+                            aria-roledescription="carrossel"
+                            aria-label="Produtos em destaque"
+                        >
 
-                            <img
-                                src="assets/img/fotos-site/foto-1-pagina-inicial.png"
-                                alt="Composição botânica com plantas medicinais e frascos de farmácia"
-                                class="hero-main-image"
+                            <div class="hero-carousel-track">
+
+                                <div
+                                    class="hero-carousel-slide is-active"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="1 de 6"
+                                    aria-hidden="false"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-01.png"
+                                        alt="Produto em destaque 1"
+                                        fetchpriority="high"
+                                    >
+                                </div>
+
+                                <div
+                                    class="hero-carousel-slide"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="2 de 6"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-02.png"
+                                        alt="Produto em destaque 2"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div
+                                    class="hero-carousel-slide"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="3 de 6"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-03.png"
+                                        alt="Produto em destaque 3"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div
+                                    class="hero-carousel-slide"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="4 de 6"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-04.png"
+                                        alt="Produto em destaque 4"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div
+                                    class="hero-carousel-slide"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="5 de 6"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-05.png"
+                                        alt="Produto em destaque 5"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div
+                                    class="hero-carousel-slide"
+                                    role="group"
+                                    aria-roledescription="slide"
+                                    aria-label="6 de 6"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src="assets/img/produtos-carrossel/produto-06.png"
+                                        alt="Produto em destaque 6"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="hero-carousel-arrow hero-carousel-prev"
+                                aria-label="Mostrar imagem anterior"
                             >
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="hero-carousel-arrow hero-carousel-next"
+                                aria-label="Mostrar próxima imagem"
+                            >
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+
+                            <div
+                                class="hero-carousel-indicators"
+                                aria-label="Selecionar imagem"
+                            >
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator is-active"
+                                    aria-label="Mostrar imagem 1"
+                                    aria-current="true"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator"
+                                    aria-label="Mostrar imagem 2"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator"
+                                    aria-label="Mostrar imagem 3"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator"
+                                    aria-label="Mostrar imagem 4"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator"
+                                    aria-label="Mostrar imagem 5"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    class="hero-carousel-indicator"
+                                    aria-label="Mostrar imagem 6"
+                                ></button>
+
+                            </div>
 
                         </div>
 
