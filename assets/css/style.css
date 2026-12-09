@@ -461,6 +461,8 @@ button {
     font-size: 13px;
 }
 
+/* Cartão flutuante preservado */
+
 .hero-floating-card {
     position: absolute;
     z-index: 3;
@@ -2209,6 +2211,177 @@ button {
     outline-offset: 4px;
 }
 
+/* 23. CARROSSEL DE PRODUTOS EM DESTAQUE */
+
+.hero-carousel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 450px);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 28px;
+    background: var(--verde-suave);
+    box-shadow: var(--sombra-media);
+}
+
+.hero-carousel-track {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-carousel-slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.025);
+    transition:
+        opacity .65s ease,
+        transform .85s ease,
+        visibility .65s ease;
+    pointer-events: none;
+}
+
+.hero-carousel-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.hero-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+    background: var(--verde-suave);
+}
+
+/* Setas de navegação */
+
+.hero-carousel-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    background: rgba(16, 47, 36, .72);
+    color: var(--branco);
+    font-size: 18px;
+    transform: translateY(-50%);
+    transition: var(--transicao);
+    backdrop-filter: blur(5px);
+}
+
+.hero-carousel-arrow:hover {
+    background: var(--dourado);
+    border-color: var(--dourado);
+    color: var(--verde-profundo);
+}
+
+.hero-carousel-prev {
+    left: 14px;
+}
+
+.hero-carousel-next {
+    right: 14px;
+}
+
+/* Indicadores inferiores */
+
+.hero-carousel-indicators {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 17px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.hero-carousel-indicator {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .7);
+    transition: var(--transicao);
+}
+
+.hero-carousel-indicator:hover {
+    background: var(--dourado-claro);
+}
+
+.hero-carousel-indicator.is-active {
+    width: 23px;
+    background: var(--dourado);
+}
+
+/* 24. AJUSTES DO CARROSSEL EM TABLETS */
+
+@media (max-width: 991.98px) {
+    .hero-carousel {
+        width: min(100%, 390px);
+    }
+}
+
+/* 25. AJUSTES DO CARROSSEL EM CELULARES */
+
+@media (max-width: 767.98px) {
+    .hero-visual {
+        min-height: 0;
+        padding-bottom: 20px;
+    }
+
+    .hero-carousel {
+        width: min(100%, 390px);
+        border-radius: 24px;
+    }
+}
+
+/* 26. AJUSTES DO CARROSSEL EM TELAS PEQUENAS */
+
+@media (max-width: 575.98px) {
+    .hero-visual {
+        min-height: 0;
+    }
+
+    .hero-carousel {
+        width: min(100%, 360px);
+        border-radius: 22px;
+    }
+
+    .hero-carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .hero-carousel-prev {
+        left: 10px;
+    }
+
+    .hero-carousel-next {
+        right: 10px;
+    }
+}
+
+/* 27. PREFERÊNCIA POR MOVIMENTO REDUZIDO */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -2217,5 +2390,9 @@ button {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+    }
+
+    .hero-carousel-slide {
+        transition: none;
     }
 }
