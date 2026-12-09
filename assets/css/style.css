@@ -1,0 +1,2211 @@
+
+/* =========================================================
+   FARMÁCIA HOMEOPÁTICA DOM BOSCO
+   IDENTIDADE VISUAL — EDITORIAL CONTEMPORÂNEA
+   Referência de experiência: RD Saúde
+========================================================= */
+
+
+/* =========================================================
+   1. IDENTIDADE VISUAL
+========================================================= */
+
+:root {
+    --cor-verde-escuro: #173D2E;
+    --cor-verde-principal: #286448;
+    --cor-verde-natural: #78947A;
+    --cor-verde-claro: #E6EDE4;
+    --cor-verde-suave: #F1F4ED;
+
+    --cor-dourado: #B79A62;
+    --cor-dourado-claro: #D6C49A;
+
+    --cor-marfim: #F8F6EF;
+    --cor-branco: #FFFFFF;
+    --cor-fundo: #FAFAF7;
+
+    --cor-texto: #303A32;
+    --cor-texto-suave: #667168;
+    --cor-borda: #E3E8DF;
+
+    --sombra-suave: 0 12px 35px rgba(23, 61, 46, .07);
+    --sombra-card: 0 18px 45px rgba(23, 61, 46, .11);
+    --sombra-forte: 0 25px 65px rgba(23, 61, 46, .16);
+
+    --raio-card: 8px;
+    --raio-grande: 18px;
+
+    --fonte-titulo: Georgia, "Times New Roman", serif;
+    --fonte-texto: "DM Sans", Arial, sans-serif;
+
+    --transicao: .3s ease;
+}
+
+
+/* =========================================================
+   2. CONFIGURAÇÕES GERAIS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background: var(--cor-branco);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+section[id] {
+    scroll-margin-top: 105px;
+}
+
+.container {
+    max-width: 1320px;
+    padding-right: 24px;
+    padding-left: 24px;
+}
+
+::selection {
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+}
+
+:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   3. CABEÇALHO E NAVEGAÇÃO
+========================================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid rgba(23, 61, 46, .08);
+    box-shadow: 0 5px 24px rgba(23, 61, 46, .04);
+    backdrop-filter: blur(16px);
+}
+
+.site-navbar {
+    min-height: 104px;
+    padding: 15px 0;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 195px;
+    max-width: 100%;
+    height: auto;
+}
+
+.site-navbar .navbar-collapse {
+    align-items: center;
+    justify-content: flex-end;
+    gap: 32px;
+}
+
+.site-navbar .navbar-nav {
+    align-items: center;
+    gap: 27px;
+}
+
+.site-navbar .nav-link {
+    position: relative;
+    padding: 12px 0;
+    color: var(--cor-verde-escuro);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    transition: color var(--transicao);
+}
+
+.site-navbar .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    margin: auto;
+    border-radius: 5px;
+    background: var(--cor-dourado);
+    content: "";
+    transition: width var(--transicao);
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--cor-verde-principal);
+}
+
+.site-navbar .nav-link:hover::after,
+.site-navbar .nav-link.active::after {
+    width: 100%;
+}
+
+.nav-catalog-trigger {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.whatsapp-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 50px;
+    padding: 0 24px;
+    border: 1px solid var(--cor-verde-escuro);
+    border-radius: 4px;
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all var(--transicao);
+}
+
+.whatsapp-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-dourado);
+    background: var(--cor-dourado);
+    color: var(--cor-verde-escuro);
+}
+
+.whatsapp-link i {
+    font-size: 19px;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    color: var(--cor-verde-escuro);
+    font-size: 28px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(38, 100, 72, .15);
+}
+
+
+/* =========================================================
+   4. APRESENTAÇÃO INICIAL — HERO
+========================================================= */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 690px;
+    padding: 95px 0;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 88% 12%,
+            rgba(183, 154, 98, .13),
+            transparent 34%
+        ),
+        linear-gradient(110deg, #F7F6EF 0%, #FFFFFF 68%);
+}
+
+.hero-section::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(
+        140deg,
+        rgba(230, 237, 228, .45),
+        transparent
+    );
+    content: "";
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cor-verde-principal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+    width: 35px;
+    height: 2px;
+    background: var(--cor-dourado);
+    content: "";
+}
+
+.hero-content h1 {
+    margin: 0 0 30px;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(52px, 5.4vw, 76px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+    color: var(--cor-verde-principal);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 540px;
+    margin-bottom: 35px;
+    color: var(--cor-texto-suave);
+    font-size: 18px;
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   5. BUSCA DE PRODUTOS
+========================================================= */
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 570px;
+    min-height: 68px;
+    padding: 7px 8px 7px 22px;
+    border: 1px solid #DDE4D9;
+    border-radius: 5px;
+    background: #FFFFFF;
+    box-shadow: var(--sombra-suave);
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.hero-search:focus-within {
+    border-color: var(--cor-verde-principal);
+    box-shadow: 0 0 0 4px rgba(38, 100, 72, .09);
+}
+
+.hero-search > i {
+    flex-shrink: 0;
+    color: var(--cor-verde-natural);
+    font-size: 22px;
+}
+
+.hero-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 15px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--cor-texto);
+    font-size: 16px;
+}
+
+.hero-search input::placeholder {
+    color: #929B91;
+}
+
+.hero-search button {
+    flex-shrink: 0;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background var(--transicao);
+}
+
+.hero-search button:hover {
+    background: var(--cor-verde-escuro);
+}
+
+.search-message {
+    display: none;
+    max-width: 570px;
+    margin: 13px 0 0;
+    color: var(--cor-verde-escuro);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.hero-catalog-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 27px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cor-verde-principal);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero-catalog-link i {
+    transition: transform var(--transicao);
+}
+
+.hero-catalog-link:hover {
+    color: var(--cor-dourado);
+}
+
+.hero-catalog-link:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   6. COMPOSIÇÃO VISUAL DO HERO
+========================================================= */
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 530px;
+    padding: 45px;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(255, 255, 255, .17),
+            transparent 32%
+        ),
+        linear-gradient(145deg, #426F50, #173D2E 85%);
+    box-shadow: var(--sombra-forte);
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 50%;
+    content: "";
+}
+
+.hero-visual::before {
+    top: -140px;
+    right: -130px;
+    width: 390px;
+    height: 390px;
+}
+
+.hero-visual::after {
+    right: -80px;
+    bottom: -180px;
+    width: 400px;
+    height: 400px;
+}
+
+.visual-decoration {
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50%;
+}
+
+.visual-decoration::before {
+    position: absolute;
+    inset: 28px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    content: "";
+}
+
+.visual-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 410px;
+    padding: 48px;
+    border: 1px solid rgba(255, 255, 255, .27);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(7px);
+}
+
+.visual-label {
+    color: #D8E5D7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.visual-brand {
+    display: flex;
+    flex-direction: column;
+    margin: 58px 0 32px;
+    color: #FFFFFF;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(55px, 5.5vw, 78px);
+    font-weight: 400;
+    line-height: .9;
+    letter-spacing: -2px;
+}
+
+.visual-brand span {
+    color: var(--cor-dourado-claro);
+    font-style: italic;
+}
+
+.visual-divider {
+    width: 55px;
+    height: 2px;
+    margin-bottom: 25px;
+    background: var(--cor-dourado-claro);
+}
+
+.visual-content p {
+    max-width: 290px;
+    margin: 0 0 38px;
+    color: #FFFFFF;
+    font-family: var(--fonte-titulo);
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.visual-signature {
+    color: #D8E5D7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.visual-seal {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    color: var(--cor-dourado-claro);
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   7. TÍTULOS E ELEMENTOS GERAIS DAS SEÇÕES
+========================================================= */
+
+.section-heading {
+    max-width: 790px;
+    margin-bottom: 58px;
+}
+
+.section-heading-centered {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--cor-dourado);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.section-heading h2,
+.about-content h2,
+.knowledge-content h2 {
+    margin: 0 0 23px;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(39px, 4vw, 55px);
+    font-weight: 400;
+    line-height: 1.13;
+    letter-spacing: -1.2px;
+}
+
+.section-heading h2 span,
+.about-content h2 span {
+    color: var(--cor-verde-principal);
+    font-style: italic;
+}
+
+.section-heading > p {
+    max-width: 700px;
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.section-heading-centered > p {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   8. DIFERENCIAIS
+========================================================= */
+
+.differentials-section {
+    padding: 105px 0;
+    background: #FFFFFF;
+}
+
+.differentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--cor-borda);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.differential-card {
+    padding: 45px 40px;
+    border: 0;
+    border-right: 1px solid var(--cor-borda);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: background var(--transicao);
+}
+
+.differential-card:last-child {
+    border-right: 0;
+}
+
+.differential-card:hover {
+    transform: none;
+    background: var(--cor-verde-suave);
+    box-shadow: none;
+}
+
+.differential-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 28px;
+    border-radius: 50%;
+    background: var(--cor-verde-claro);
+    color: var(--cor-verde-principal);
+    font-size: 27px;
+}
+
+.differential-card h3 {
+    margin-bottom: 15px;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.differential-card p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   9. QUEM SOMOS
+========================================================= */
+
+.about-section {
+    padding: 125px 0;
+    background: var(--cor-verde-suave);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    padding: 40px;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+        radial-gradient(
+            circle at 20% 15%,
+            rgba(255, 255, 255, .7),
+            transparent 34%
+        ),
+        linear-gradient(145deg, #DCE8D9, #C5D6C4);
+}
+
+.about-visual::before {
+    position: absolute;
+    top: -90px;
+    left: -90px;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(23, 61, 46, .13);
+    border-radius: 50%;
+    content: "";
+}
+
+.about-visual-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 370px;
+    min-height: 370px;
+    padding: 40px;
+    border: 1px solid rgba(23, 61, 46, .17);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .8);
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+}
+
+.about-visual-small {
+    margin-bottom: 35px;
+    color: var(--cor-verde-principal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.about-visual-inner strong {
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.about-year {
+    color: var(--cor-verde-principal);
+    font-family: var(--fonte-titulo);
+    font-size: 94px;
+    line-height: 1.1;
+}
+
+.about-visual-line {
+    width: 55px;
+    height: 2px;
+    margin: 25px 0;
+    background: var(--cor-dourado);
+}
+
+.about-visual-inner p {
+    margin: 0;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+}
+
+.about-decoration {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    color: rgba(38, 100, 72, .35);
+    font-size: 45px;
+}
+
+.about-content h2 {
+    max-width: 620px;
+    margin-bottom: 28px;
+}
+
+.about-content > p {
+    margin-bottom: 19px;
+    color: var(--cor-texto-suave);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: var(--cor-verde-principal);
+    font-size: 15px;
+    font-weight: 700;
+    transition: color var(--transicao);
+}
+
+.text-link:hover {
+    color: var(--cor-dourado);
+}
+
+.text-link i {
+    transition: transform var(--transicao);
+}
+
+.text-link:hover i {
+    transform: translate(3px, -3px);
+}
+
+
+/* =========================================================
+   10. SERVIÇOS E ESPECIALIDADES
+========================================================= */
+
+.services-section {
+    padding: 125px 0;
+    background: #FFFFFF;
+}
+
+.services-section .section-heading {
+    margin-bottom: 60px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    padding: 35px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: #FFFFFF;
+    box-shadow: none;
+    transition:
+        transform var(--transicao),
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-verde-natural);
+    box-shadow: var(--sombra-card);
+}
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.service-number {
+    color: var(--cor-dourado);
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+}
+
+.service-card-top > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--cor-verde-claro);
+    color: var(--cor-verde-principal);
+    font-size: 26px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.service-card p {
+    flex: 1;
+    margin: 0 0 27px;
+    color: var(--cor-texto-suave);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    align-self: flex-start;
+    color: var(--cor-verde-principal);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color var(--transicao);
+}
+
+.service-link:hover {
+    color: var(--cor-dourado);
+}
+
+.services-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 50px;
+    padding: 38px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: var(--cor-marfim);
+}
+
+.services-bottom p {
+    margin: 0;
+    color: var(--cor-verde-escuro);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   11. BOTÕES GERAIS
+========================================================= */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 29px;
+    border: 1px solid var(--cor-verde-escuro);
+    border-radius: 4px;
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all var(--transicao);
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-dourado);
+    background: var(--cor-dourado);
+    color: var(--cor-verde-escuro);
+}
+
+.outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 1px solid var(--cor-verde-principal);
+    border-radius: 4px;
+    color: var(--cor-verde-principal);
+    font-size: 14px;
+    font-weight: 700;
+    transition: all var(--transicao);
+}
+
+.outline-button:hover {
+    border-color: var(--cor-verde-escuro);
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   12. CHAMADA PARA O CATÁLOGO
+========================================================= */
+
+.catalog-promo-section {
+    padding: 105px 0;
+    background: var(--cor-verde-suave);
+}
+
+.catalog-promo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 75px;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(255, 255, 255, .12),
+            transparent 30%
+        ),
+        linear-gradient(120deg, #173D2E, #32694A);
+    box-shadow: var(--sombra-forte);
+}
+
+.catalog-promo::after {
+    position: absolute;
+    right: -100px;
+    bottom: -230px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 50%;
+    content: "";
+}
+
+.catalog-promo .section-eyebrow {
+    color: var(--cor-dourado-claro);
+}
+
+.catalog-promo-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.catalog-promo h2 {
+    margin: 0 0 20px;
+    color: #FFFFFF;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(35px, 3.5vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.catalog-promo p {
+    max-width: 590px;
+    margin: 0;
+    color: rgba(255, 255, 255, .84);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.catalog-promo-button {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    min-height: 56px;
+    padding: 0 30px;
+    border-color: #FFFFFF;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--cor-verde-escuro);
+}
+
+.catalog-promo-button:hover {
+    border-color: var(--cor-dourado-claro);
+    background: var(--cor-dourado-claro);
+    color: var(--cor-verde-escuro);
+}
+
+
+/* =========================================================
+   13. INFORMAÇÃO E ORIENTAÇÃO
+========================================================= */
+
+.knowledge-section {
+    padding: 100px 0;
+    background: #FFFFFF;
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: 85px 1fr auto;
+    align-items: center;
+    gap: 38px;
+}
+
+.knowledge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: var(--cor-verde-claro);
+    color: var(--cor-verde-principal);
+    font-size: 34px;
+}
+
+.knowledge-content h2 {
+    margin-bottom: 14px;
+    font-size: 38px;
+}
+
+.knowledge-content p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   14. LOCALIZAÇÃO E CONTATO
+========================================================= */
+
+.contact-section {
+    padding: 120px 0;
+    background: var(--cor-verde-suave);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    padding: 48px 32px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: #FFFFFF;
+    box-shadow: none;
+    text-align: center;
+    transition:
+        transform var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-card);
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 26px;
+    border-radius: 50%;
+    background: var(--cor-verde-claro);
+    color: var(--cor-verde-principal);
+    font-size: 28px;
+}
+
+.contact-card h3 {
+    margin-bottom: 18px;
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.contact-card p {
+    min-height: 75px;
+    margin-bottom: 20px;
+    color: var(--cor-texto-suave);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.contact-card .text-link {
+    justify-content: center;
+}
+
+.contact-detail {
+    display: inline-block;
+    color: var(--cor-verde-principal);
+    font-size: 17px;
+    font-weight: 700;
+    transition: color var(--transicao);
+}
+
+.contact-detail:hover {
+    color: var(--cor-dourado);
+}
+
+
+/* =========================================================
+   15. RODAPÉ
+========================================================= */
+
+.site-footer {
+    padding: 85px 0 0;
+    background: #153A2C;
+    color: #FFFFFF;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr 1fr;
+    gap: 85px;
+    padding-bottom: 65px;
+}
+
+.footer-logo {
+    display: block;
+    width: 195px;
+    max-width: 100%;
+    height: auto;
+    padding: 9px;
+    border-radius: 4px;
+    background: #FFFFFF;
+}
+
+.footer-brand p {
+    max-width: 350px;
+    margin: 25px 0 0;
+    color: rgba(255, 255, 255, .76);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.footer-main h3 {
+    margin: 0 0 27px;
+    color: var(--cor-dourado-claro);
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.footer-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.footer-navigation a,
+.footer-navigation button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, .8);
+    font-size: 15px;
+    cursor: pointer;
+    transition: color var(--transicao);
+}
+
+.footer-navigation a:hover,
+.footer-navigation button:hover {
+    color: var(--cor-dourado-claro);
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin: 0 0 19px;
+    color: rgba(255, 255, 255, .8);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.footer-contact p i {
+    color: var(--cor-dourado-claro);
+    font-size: 18px;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 82px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, .65);
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-dourado-claro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   16. JANELA DO CATÁLOGO
+========================================================= */
+
+.catalog-modal-content {
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 25px 70px rgba(23, 61, 46, .2);
+}
+
+.catalog-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 35px 38px 28px;
+    border-bottom: 1px solid var(--cor-borda);
+    background: var(--cor-verde-suave);
+}
+
+.catalog-modal-header .catalog-eyebrow {
+    margin-bottom: 10px;
+}
+
+.catalog-modal-header .modal-title {
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 39px;
+    font-weight: 400;
+}
+
+.catalog-modal-body {
+    padding: 35px 38px 42px;
+    background: #FFFFFF;
+}
+
+.catalog-section {
+    width: 100%;
+}
+
+.catalog-heading {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.catalog-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--cor-dourado);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.catalog-heading p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.catalog-search {
+    max-width: 100%;
+    margin-bottom: 12px !important;
+}
+
+
+/* =========================================================
+   17. NAVEGAÇÃO ALFABÉTICA
+========================================================= */
+
+.catalog-alphabet {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 15px 2px 18px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-verde-natural) transparent;
+}
+
+.catalog-alphabet::-webkit-scrollbar {
+    height: 5px;
+}
+
+.catalog-alphabet::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.catalog-alphabet::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: var(--cor-verde-natural);
+}
+
+.catalog-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cor-verde-escuro);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transicao);
+}
+
+.catalog-letter:hover {
+    border-color: var(--cor-borda);
+    background: var(--cor-verde-claro);
+}
+
+.catalog-letter.is-active {
+    border-color: var(--cor-verde-principal);
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+}
+
+.catalog-letter:focus-visible {
+    outline: 2px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   18. RESULTADOS DO CATÁLOGO
+========================================================= */
+
+.catalog-status {
+    display: none;
+    margin: 20px 0 23px;
+    color: var(--cor-texto-suave);
+    font-size: 15px;
+    text-align: center;
+}
+
+.catalog-list {
+    display: none;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.catalog-section.has-results .catalog-status {
+    display: block;
+}
+
+.catalog-section.has-results .catalog-list {
+    display: block;
+}
+
+.catalog-products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.catalog-product-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 11px 19px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    background: var(--cor-verde-suave);
+    color: var(--cor-verde-escuro);
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: all var(--transicao);
+}
+
+.catalog-product-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-verde-principal);
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+}
+
+.catalog-product-button:focus-visible {
+    outline: 2px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   19. CONTATO DO CATÁLOGO
+========================================================= */
+
+.catalog-contact {
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 30px 25px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    background: var(--cor-verde-suave);
+    text-align: center;
+}
+
+.catalog-contact p {
+    margin: 0 0 18px;
+    color: var(--cor-texto-suave);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.catalog-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 0 23px;
+    border: 1px solid var(--cor-verde-principal);
+    border-radius: 4px;
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all var(--transicao);
+}
+
+.catalog-whatsapp:hover {
+    border-color: var(--cor-verde-escuro);
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+.catalog-whatsapp i {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   20. JANELA INDIVIDUAL DO PRODUTO
+========================================================= */
+
+.product-modal-content {
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(23, 61, 46, .16);
+}
+
+.product-modal-content .modal-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid var(--cor-borda);
+    background: var(--cor-verde-suave);
+}
+
+.product-modal-content .modal-title {
+    color: var(--cor-verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.product-modal-content .modal-body {
+    padding: 35px 30px;
+}
+
+.product-modal-name {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   21. BOTÕES FLUTUANTES
+========================================================= */
+
+.floating-whatsapp,
+.floating-top-button {
+    position: fixed;
+    right: 25px;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 59px;
+    height: 59px;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .2);
+    transition:
+        transform var(--transicao),
+        background-color var(--transicao),
+        opacity var(--transicao),
+        visibility var(--transicao);
+}
+
+.floating-whatsapp {
+    bottom: 25px;
+    background: #25D366;
+    color: #FFFFFF;
+    font-size: 31px;
+}
+
+.floating-whatsapp:hover {
+    transform: translateY(-4px);
+    background: #1DA851;
+    color: #FFFFFF;
+}
+
+.floating-top-button {
+    bottom: 100px;
+    border: 0;
+    background: var(--cor-verde-principal);
+    color: #FFFFFF;
+    font-size: 25px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.floating-top-button.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.floating-top-button:hover {
+    transform: translateY(-4px);
+    background: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+.floating-whatsapp:focus-visible,
+.floating-top-button:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   22. RESPONSIVIDADE — TABLETS E NOTEBOOKS
+========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    .site-navbar .navbar-collapse {
+        gap: 20px;
+    }
+
+    .site-navbar .navbar-nav {
+        gap: 18px;
+    }
+
+    .hero-grid {
+        gap: 45px;
+    }
+
+    .hero-visual {
+        min-height: 460px;
+        padding: 30px;
+    }
+
+    .about-grid {
+        gap: 55px;
+    }
+
+    .footer-main {
+        gap: 50px;
+    }
+}
+
+
+@media (max-width: 991.98px) {
+
+    .site-navbar {
+        min-height: 85px;
+    }
+
+    .site-navbar .navbar-collapse {
+        align-items: stretch;
+        padding: 22px 0 12px;
+    }
+
+    .site-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-navbar .nav-link {
+        padding: 14px 0;
+        border-top: 1px solid var(--cor-borda);
+        font-size: 15px;
+    }
+
+    .site-navbar .nav-link::after {
+        display: none;
+    }
+
+    .nav-catalog-trigger {
+        text-align: left;
+    }
+
+    .whatsapp-link {
+        width: fit-content;
+        margin-top: 15px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr .9fr;
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(43px, 5vw, 58px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+        padding: 22px;
+    }
+
+    .visual-content {
+        padding: 28px;
+    }
+
+    .differentials-section,
+    .services-section,
+    .contact-section {
+        padding: 85px 0;
+    }
+
+    .about-section {
+        padding: 90px 0;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .knowledge-grid {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .knowledge-grid .outline-button {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+    }
+
+    .catalog-modal-header,
+    .catalog-modal-body {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+}
+
+
+/* =========================================================
+   23. RESPONSIVIDADE — CELULARES
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .container {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .site-navbar {
+        min-height: 78px;
+    }
+
+    .brand-logo {
+        width: 170px;
+    }
+
+    .hero-section {
+        padding: 65px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(43px, 9vw, 61px);
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .hero-visual {
+        min-height: 420px;
+    }
+
+    .visual-content {
+        max-width: 410px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+        font-size: clamp(36px, 7vw, 46px);
+    }
+
+    .section-heading > p {
+        font-size: 16px;
+    }
+
+    .differentials-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .differentials-grid {
+        border-bottom: 0;
+    }
+
+    .differential-card {
+        padding: 32px 15px;
+        border-right: 0;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .differential-card:last-child {
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .differential-card h3 {
+        font-size: 24px;
+    }
+
+    .differential-card p {
+        font-size: 15px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-visual {
+        min-height: 410px;
+    }
+
+    .about-content > p {
+        font-size: 16px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .service-card {
+        min-height: 320px;
+        padding: 25px 20px;
+    }
+
+    .service-card h3 {
+        font-size: 22px;
+    }
+
+    .service-card p {
+        font-size: 15px;
+    }
+
+    .catalog-promo {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 48px 32px;
+    }
+
+    .catalog-promo h2 {
+        font-size: 38px;
+    }
+
+    .catalog-promo p {
+        font-size: 15px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .knowledge-grid .outline-button {
+        grid-column: auto;
+    }
+
+    .knowledge-content h2 {
+        font-size: 34px;
+    }
+
+    .knowledge-content p {
+        font-size: 15px;
+    }
+
+    .contact-card {
+        padding: 38px 25px;
+    }
+
+    .contact-card p {
+        min-height: 0;
+    }
+
+    .catalog-modal-header {
+        padding: 22px 18px 18px;
+    }
+
+    .catalog-modal-body {
+        padding: 22px 18px 28px;
+    }
+
+    .catalog-modal-header .modal-title {
+        font-size: 30px;
+    }
+
+    .catalog-heading {
+        margin-bottom: 18px;
+    }
+
+    .catalog-alphabet {
+        gap: 5px;
+    }
+
+    .catalog-letter {
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .catalog-products-grid {
+        gap: 9px;
+    }
+
+    .catalog-product-button {
+        min-height: 43px;
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================================================
+   24. AJUSTES PARA TELAS PEQUENAS
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .service-card-top {
+        margin-bottom: 25px;
+    }
+
+    .services-bottom {
+        align-items: stretch;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .services-bottom .primary-button {
+        align-self: center;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 0;
+    }
+
+    .floating-whatsapp,
+    .floating-top-button {
+        right: 16px;
+        width: 51px;
+        height: 51px;
+    }
+
+    .floating-whatsapp {
+        bottom: 18px;
+        font-size: 27px;
+    }
+
+    .floating-top-button {
+        bottom: 82px;
+        font-size: 22px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .brand-logo {
+        width: 150px;
+    }
+
+    .hero-section {
+        padding: 50px 0;
+    }
+
+    .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.6px;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-search {
+        min-height: 57px;
+        padding-left: 12px;
+    }
+
+    .hero-search > i {
+        font-size: 18px;
+    }
+
+    .hero-search input {
+        padding: 0 9px;
+        font-size: 13px;
+    }
+
+    .hero-search button {
+        min-height: 43px;
+        padding: 0 13px;
+        font-size: 12px;
+    }
+
+    .hero-visual {
+        min-height: 360px;
+        padding: 18px;
+        border-radius: 6px;
+    }
+
+    .visual-content {
+        padding: 26px;
+    }
+
+    .visual-brand {
+        font-size: 57px;
+    }
+
+    .visual-content p {
+        font-size: 18px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+        font-size: 35px;
+    }
+
+    .section-heading > p {
+        font-size: 15px;
+    }
+
+    .about-visual {
+        min-height: 340px;
+        padding: 20px;
+    }
+
+    .about-visual-inner {
+        min-height: 290px;
+    }
+
+    .about-year {
+        font-size: 70px;
+    }
+
+    .catalog-promo {
+        padding: 35px 24px;
+    }
+
+    .catalog-promo h2 {
+        font-size: 32px;
+    }
+
+    .knowledge-content h2 {
+        font-size: 29px;
+    }
+
+    .catalog-modal-header .modal-title {
+        font-size: 25px;
+    }
+
+    .catalog-heading p {
+        font-size: 14px;
+    }
+
+    .catalog-products-grid {
+        gap: 8px;
+    }
+
+    .catalog-product-button {
+        min-height: 41px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .product-modal-content .modal-header {
+        padding: 18px;
+    }
+
+    .product-modal-content .modal-body {
+        padding: 24px 18px;
+    }
+
+    .product-modal-content .modal-title {
+        font-size: 23px;
+    }
+
+    .product-modal-name {
+        font-size: 16px;
+    }
+
+    .catalog-contact {
+        padding: 22px 15px;
+    }
+}
+
+
+/* =========================================================
+   25. ACESSIBILIDADE E MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
