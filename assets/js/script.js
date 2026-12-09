@@ -1,4 +1,3 @@
-
 /* =========================================
    1. ELEMENTOS DA PÁGINA
 ========================================= */
@@ -514,3 +513,183 @@ if (botaoVoltarTopo) {
     atualizarBotaoTopo();
 
 }
+
+
+/* =========================================
+   14. CARROSSEL DE PRODUTOS DA PÁGINA INICIAL
+========================================= */
+
+(() => {
+
+    const carrossel = document.querySelector("#heroCarousel");
+
+    if (!carrossel) {
+        return;
+    }
+
+    const slides = [
+        ...carrossel.querySelectorAll(".hero-carousel-slide")
+    ];
+
+    const indicadores = [
+        ...carrossel.querySelectorAll(".hero-carousel-indicator")
+    ];
+
+    const botaoAnterior = carrossel.querySelector(
+        ".hero-carousel-prev"
+    );
+
+    const botaoProximo = carrossel.querySelector(
+        ".hero-carousel-next"
+    );
+
+    // Confere se todos os elementos necessários existem.
+    if (
+        slides.length < 2 ||
+        indicadores.length !== slides.length ||
+        !botaoAnterior ||
+        !botaoProximo
+    ) {
+        console.error("Não foi possível inicializar o carrossel de produtos.");
+        return;
+    }
+
+    let indiceAtual = 0;
+    let intervaloCarrossel = null;
+
+    const tempoTroca = 5000;
+
+    const prefereMovimentoReduzido = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    // Mostra a imagem escolhida e atualiza os indicadores.
+    function mostrarSlide(novoIndice) {
+
+        slides[indiceAtual].classList.remove("is-active");
+        slides[indiceAtual].setAttribute("aria-hidden", "true");
+
+        indicadores[indiceAtual].classList.remove("is-active");
+        indicadores[indiceAtual].removeAttribute("aria-current");
+
+        indiceAtual = (novoIndice + slides.length) % slides.length;
+
+        slides[indiceAtual].classList.add("is-active");
+        slides[indiceAtual].setAttribute("aria-hidden", "false");
+
+        indicadores[indiceAtual].classList.add("is-active");
+        indicadores[indiceAtual].setAttribute("aria-current", "true");
+
+    }
+
+    // Avança para a próxima imagem.
+    function proximoSlide() {
+
+        mostrarSlide(indiceAtual + 1);
+
+    }
+
+    // Retorna para a imagem anterior.
+    function slideAnterior() {
+
+        mostrarSlide(indiceAtual - 1);
+
+    }
+
+    // Interrompe a troca automática.
+    function pararCarrossel() {
+
+        if (intervaloCarrossel !== null) {
+
+            clearInterval(intervaloCarrossel);
+
+            intervaloCarrossel = null;
+
+        }
+
+    }
+
+    // Inicia a troca automática.
+    function iniciarCarrossel() {
+
+        pararCarrossel();
+
+        if (
+            prefereMovimentoReduzido.matches ||
+            document.hidden
+        ) {
+            return;
+        }
+
+        intervaloCarrossel = setInterval(
+            proximoSlide,
+            tempoTroca
+        );
+
+    }
+
+    // Botão de imagem anterior.
+    botaoAnterior.addEventListener("click", () => {
+
+        slideAnterior();
+
+        iniciarCarrossel();
+
+    });
+
+    // Botão de próxima imagem.
+    botaoProximo.addEventListener("click", () => {
+
+        proximoSlide();
+
+        iniciarCarrossel();
+
+    });
+
+    // Indicadores permitem escolher diretamente uma imagem.
+    indicadores.forEach((indicador, indice) => {
+
+        indicador.addEventListener("click", () => {
+
+            mostrarSlide(indice);
+
+            iniciarCarrossel();
+
+        });
+
+    });
+
+    // Pausa quando o ponteiro está sobre o carrossel.
+    carrossel.addEventListener("mouseenter", pararCarrossel);
+
+    carrossel.addEventListener("mouseleave", iniciarCarrossel);
+
+    // Pausa quando o usuário navega pelos controles com teclado.
+    carrossel.addEventListener("focusin", pararCarrossel);
+
+    carrossel.addEventListener("focusout", evento => {
+
+        if (!carrossel.contains(evento.relatedTarget)) {
+            iniciarCarrossel();
+        }
+
+    });
+
+    // Pausa quando a aba do navegador fica oculta.
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+            pararCarrossel();
+        } else {
+            iniciarCarrossel();
+        }
+
+    });
+
+    // Respeita alterações na preferência de movimento do sistema.
+    prefereMovimentoReduzido.addEventListener("change", iniciarCarrossel);
+
+    // Inicia o carrossel.
+    iniciarCarrossel();
+
+})();
