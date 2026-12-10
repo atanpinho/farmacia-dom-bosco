@@ -971,6 +971,8 @@ button {
     justify-content: center;
 }
 
+/* Círculo central */
+
 .catalog-visual-circle {
     position: relative;
     z-index: 2;
@@ -984,10 +986,13 @@ button {
     border: 1px solid rgba(214, 196, 154, .6);
     border-radius: 50%;
     color: var(--dourado-claro);
+    animation: catalogCircleGlow 4s ease-in-out infinite;
 }
 
 .catalog-visual-circle i {
     font-size: 70px;
+    animation: catalogIconPulse 3s ease-in-out infinite;
+    transform-origin: center;
 }
 
 .catalog-visual-circle span {
@@ -996,20 +1001,107 @@ button {
     letter-spacing: 1px;
 }
 
+/* Círculos externos */
+
 .catalog-decoration {
     position: absolute;
+    z-index: 1;
     border: 1px solid rgba(214, 196, 154, .3);
     border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
 }
+
+/* Primeiro círculo: órbita no sentido horário */
 
 .catalog-decoration-one {
     width: 300px;
     height: 300px;
+    animation: catalogOrbit 18s linear infinite;
 }
+
+/* Segundo círculo: órbita no sentido contrário */
 
 .catalog-decoration-two {
     width: 370px;
     height: 370px;
+    animation: catalogOrbitReverse 26s linear infinite;
+}
+
+/* Pontos luminosos que percorrem as órbitas */
+
+.catalog-decoration-one::before,
+.catalog-decoration-two::after {
+    position: absolute;
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dourado-claro);
+    box-shadow:
+        0 0 8px rgba(214, 196, 154, .9),
+        0 0 18px rgba(214, 196, 154, .65);
+}
+
+.catalog-decoration-one::before {
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.catalog-decoration-two::after {
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
+}
+
+/* Animações do catálogo */
+
+@keyframes catalogOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes catalogOrbitReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes catalogIconPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(214, 196, 154, 0));
+    }
+
+    50% {
+        transform: scale(1.09);
+        filter: drop-shadow(0 0 10px rgba(214, 196, 154, .45));
+    }
+}
+
+@keyframes catalogCircleGlow {
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(214, 196, 154, 0);
+        border-color: rgba(214, 196, 154, .5);
+    }
+
+    50% {
+        box-shadow: 0 0 28px rgba(214, 196, 154, .12);
+        border-color: rgba(214, 196, 154, .9);
+    }
 }
 
 /* 11. ORIENTAÇÃO */
