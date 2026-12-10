@@ -2488,3 +2488,181 @@ button {
         transition: none;
     }
 }
+
+/* =========================================================
+   28. EFEITO VISUAL GERAL DOS ÍCONES
+   Movimento suave, destaque dourado e interação
+========================================================= */
+
+/* Transição padrão para os ícones Bootstrap */
+
+i.bi,
+.bi {
+    display: inline-block;
+    transform-origin: center;
+    transition:
+        transform .3s ease,
+        color .3s ease,
+        filter .3s ease;
+}
+
+/* Efeito ao passar o mouse diretamente sobre o ícone */
+
+i.bi:hover,
+.bi:hover {
+    color: var(--dourado);
+    transform: translateY(-3px) scale(1.12);
+    filter: drop-shadow(0 3px 5px rgba(183, 154, 98, .25));
+}
+
+/* Ícones dentro de botões e links */
+
+a:hover i.bi,
+button:hover i.bi,
+a:hover .bi,
+button:hover .bi {
+    color: var(--dourado-claro);
+    transform: translateY(-2px) scale(1.1);
+}
+
+/* Ícones dos diferenciais */
+
+.trust-icon {
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.trust-item:hover .trust-icon {
+    transform: translateY(-4px) scale(1.08);
+    background: rgba(214, 196, 154, .12);
+    border-color: var(--dourado-claro);
+    box-shadow: 0 5px 18px rgba(214, 196, 154, .15);
+}
+
+/* Ícones das especialidades */
+
+.specialty-image-placeholder > span {
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.specialty-card:hover .specialty-image-placeholder > span {
+    transform: scale(1.08) rotate(-5deg);
+    background: rgba(255, 255, 255, .2);
+    border-color: var(--dourado);
+    box-shadow: 0 5px 18px rgba(23, 61, 46, .1);
+}
+
+/* Ícones dos cartões de contato */
+
+.contact-icon {
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+}
+
+.contact-card:hover .contact-icon {
+    transform: translateY(-5px) scale(1.08);
+    background: var(--verde-escuro);
+    color: var(--dourado-claro);
+    box-shadow: 0 8px 20px rgba(23, 61, 46, .16);
+}
+
+/* Ícones dos cartões flutuantes */
+
+.floating-card-icon {
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease;
+}
+
+.hero-floating-card:hover .floating-card-icon {
+    transform: rotate(-8deg) scale(1.1);
+    background: var(--verde-escuro);
+    color: var(--dourado-claro);
+}
+
+/* Ícone do cartão de orientação */
+
+.knowledge-detail-card i {
+    transition:
+        transform .3s ease,
+        color .3s ease;
+}
+
+.knowledge-detail-card:hover i {
+    transform: scale(1.12) rotate(-5deg);
+    color: var(--dourado);
+}
+
+/* Ícones dos botões flutuantes */
+
+.floating-whatsapp i,
+.floating-top-button i {
+    transition: transform .3s ease;
+}
+
+.floating-whatsapp:hover i,
+.floating-top-button:hover i {
+    transform: scale(1.15);
+}
+
+/* Ícone do catálogo */
+
+.catalog-visual-circle i {
+    transition: color .3s ease, filter .3s ease;
+}
+
+.catalog-visual-circle:hover i {
+    color: var(--branco);
+    filter: drop-shadow(0 0 12px rgba(214, 196, 154, .65));
+}
+
+/* Ícones dos botões de navegação do carrossel */
+
+.hero-carousel-arrow i {
+    transition: transform .3s ease;
+}
+
+.hero-carousel-arrow:hover i {
+    transform: scale(1.18);
+}
+
+/* Ícone do botão de busca */
+
+.hero-search button i {
+    transition: transform .3s ease;
+}
+
+.hero-search button:hover i {
+    transform: scale(1.15);
+}
+
+/* Respeita quem prefere movimentos reduzidos */
+
+@media (prefers-reduced-motion: reduce) {
+    i.bi,
+    .bi,
+    .trust-icon,
+    .specialty-image-placeholder > span,
+    .contact-icon,
+    .floating-card-icon,
+    .knowledge-detail-card i,
+    .floating-whatsapp i,
+    .floating-top-button i,
+    .catalog-visual-circle i,
+    .hero-carousel-arrow i,
+    .hero-search button i {
+        transition: none !important;
+        transform: none !important;
+    }
+}
