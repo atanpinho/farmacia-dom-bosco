@@ -62,9 +62,7 @@
                     aria-expanded="false"
                     aria-label="Abrir menu"
                 >
-
                     <span class="navbar-toggler-icon"></span>
-
                 </button>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
@@ -474,8 +472,6 @@
 
                 <div class="specialties-grid">
 
-                    <!-- Manipulados -->
-
                     <article class="specialty-card specialty-card-large">
 
                         <div class="specialty-image-placeholder specialty-image-manipulados">
@@ -513,8 +509,6 @@
 
                     </article>
 
-
-                    <!-- Homeopatia -->
 
                     <article class="specialty-card">
 
@@ -554,8 +548,6 @@
                     </article>
 
 
-                    <!-- Fitoterapia -->
-
                     <article class="specialty-card">
 
                         <div class="specialty-image-placeholder specialty-image-fitoterapia">
@@ -593,8 +585,6 @@
 
                     </article>
 
-
-                    <!-- Florais -->
 
                     <article class="specialty-card">
 
@@ -634,8 +624,6 @@
                     </article>
 
 
-                    <!-- Suplementos -->
-
                     <article class="specialty-card">
 
                         <div class="specialty-image-placeholder specialty-image-suplementos">
@@ -673,8 +661,6 @@
 
                     </article>
 
-
-                    <!-- Drogaria -->
 
                     <article class="specialty-card">
 
@@ -942,7 +928,7 @@
 
 
         <!-- =========================================
-             7. CONTATO
+             7. CONTATO — FORMULÁRIO E LOCALIZAÇÃO
         ========================================== -->
 
         <section class="contact-section" id="contato">
@@ -961,12 +947,14 @@
                     </h2>
 
                     <p>
-                        Entre em contato ou venha conhecer nossa farmácia
-                        em Brasília.
+                        Envie sua mensagem, fale com nossa equipe
+                        ou venha conhecer nossa farmácia em Brasília.
                     </p>
 
                 </div>
 
+
+                <!-- Informações de contato -->
 
                 <div class="contact-grid">
 
@@ -979,8 +967,8 @@
                         <h3>Nosso endereço</h3>
 
                         <p>
-                            CLS 102, Asa Sul<br>
-                            Brasília – DF<br>
+                            CLS 102, Bloco B, Loja 01<br>
+                            Asa Sul, Brasília – DF<br>
                             CEP 70330-525
                         </p>
 
@@ -1026,6 +1014,268 @@
                             class="contact-link"
                         >
                             Iniciar conversa
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+
+                        <h3>E-mail</h3>
+
+                        <p>
+                            homeopaticadombosco@terra.com.br
+                        </p>
+
+                        <a
+                            href="mailto:homeopaticadombosco@terra.com.br"
+                            class="contact-link"
+                        >
+                            Enviar e-mail
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Formulário e mapa -->
+
+                <div class="contact-details-grid">
+
+                    <!-- FORMULÁRIO -->
+
+                    <div class="contact-form-wrapper">
+
+                        <div class="contact-form-heading">
+
+                            <span class="section-eyebrow">
+                                FALE CONOSCO
+                            </span>
+
+                            <h3>Envie sua mensagem</h3>
+
+                            <p>
+                                Preencha os campos abaixo.
+                                Nossa equipe receberá sua mensagem por e-mail.
+                            </p>
+
+                        </div>
+
+
+                        <form
+                            action="enviar-contato.php"
+                            method="POST"
+                            class="contact-form"
+                            id="formulario-contato"
+                        >
+
+                            <!-- Proteção antispam: campo invisível para visitantes -->
+
+                            <div class="contact-honeypot" aria-hidden="true">
+                                <label for="site">Não preencha este campo</label>
+                                <input
+                                    type="text"
+                                    id="site"
+                                    name="site"
+                                    tabindex="-1"
+                                    autocomplete="off"
+                                >
+                            </div>
+
+
+                            <div class="contact-form-row">
+
+                                <div class="contact-form-group">
+
+                                    <label for="nome">
+                                        Nome completo
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="nome"
+                                        name="nome"
+                                        placeholder="Seu nome"
+                                        maxlength="100"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="contact-form-group">
+
+                                    <label for="email">
+                                        E-mail
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="seuemail@exemplo.com"
+                                        maxlength="150"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="contact-form-row">
+
+                                <div class="contact-form-group">
+
+                                    <label for="telefone">
+                                        Telefone / WhatsApp
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="telefone"
+                                        name="telefone"
+                                        placeholder="(61) 99999-9999"
+                                        maxlength="20"
+                                        autocomplete="tel"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="contact-form-group">
+
+                                    <label for="assunto">
+                                        Assunto
+                                    </label>
+
+                                    <select
+                                        id="assunto"
+                                        name="assunto"
+                                        required
+                                    >
+                                        <option value="">Selecione um assunto</option>
+                                        <option value="Informações sobre produtos">Informações sobre produtos</option>
+                                        <option value="Medicamentos manipulados">Medicamentos manipulados</option>
+                                        <option value="Homeopatia">Homeopatia</option>
+                                        <option value="Fitoterapia">Fitoterapia</option>
+                                        <option value="Suplementos">Suplementos</option>
+                                        <option value="Outros assuntos">Outros assuntos</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="contact-form-group">
+
+                                <label for="mensagem">
+                                    Sua mensagem
+                                </label>
+
+                                <textarea
+                                    id="mensagem"
+                                    name="mensagem"
+                                    rows="6"
+                                    maxlength="3000"
+                                    placeholder="Escreva sua mensagem..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="contact-form-privacy">
+
+                                <input
+                                    type="checkbox"
+                                    id="consentimento"
+                                    name="consentimento"
+                                    value="sim"
+                                    required
+                                >
+
+                                <label for="consentimento">
+                                    Autorizo o uso dos dados informados
+                                    exclusivamente para responder a esta mensagem.
+                                </label>
+
+                            </div>
+
+
+                            <button type="submit" class="btn btn-primary-custom contact-submit">
+
+                                <i class="bi bi-send"></i>
+                                Enviar mensagem
+
+                            </button>
+
+
+                            <p class="contact-form-note">
+                                Seus dados serão utilizados para atendimento
+                                e retorno da sua solicitação.
+                            </p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- MAPA -->
+
+                    <div class="contact-map-wrapper">
+
+                        <div class="contact-map-heading">
+
+                            <span class="section-eyebrow">
+                                COMO CHEGAR
+                            </span>
+
+                            <h3>Visite nossa farmácia</h3>
+
+                            <p>
+                                Estamos na CLS 102, Bloco B, Loja 01,
+                                Asa Sul, Brasília – DF.
+                            </p>
+
+                        </div>
+
+
+                        <div class="contact-map">
+
+                            <iframe
+                                src="https://www.google.com/maps?q=Farm%C3%A1cia%20Homeop%C3%A1tica%20Dom%20Bosco%2C%20CLS%20102%2C%20Bloco%20B%2C%20Loja%2001%2C%20Asa%20Sul%2C%20Bras%C3%ADlia%20DF&output=embed"
+                                width="100%"
+                                height="100%"
+                                style="border: 0;"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Mapa da localização da Farmácia Homeopática Dom Bosco"
+                                allowfullscreen
+                            ></iframe>
+
+                        </div>
+
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Farm%C3%A1cia+Homeop%C3%A1tica+Dom+Bosco%2C+CLS+102%2C+Bloco+B%2C+Loja+01%2C+Asa+Sul%2C+Bras%C3%ADlia+DF"
+                            class="btn btn-primary-custom contact-map-button"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="bi bi-geo-alt"></i>
+                            Como chegar
                             <i class="bi bi-arrow-up-right"></i>
                         </a>
 
@@ -1090,12 +1340,16 @@
                     <h3>Contato</h3>
 
                     <p>
-                        CLS 102, Asa Sul<br>
-                        Brasília – DF
+                        CLS 102, Bloco B, Loja 01<br>
+                        Asa Sul, Brasília – DF
                     </p>
 
                     <p>
                         (61) 3226-8004
+                    </p>
+
+                    <p>
+                        homeopaticadombosco@terra.com.br
                     </p>
 
                     <a
@@ -1332,7 +1586,6 @@
     <script src="assets/js/produtos.js"></script>
 
     <script src="assets/js/script.js"></script>
-
 
     <script>
         document.getElementById("ano-atual").textContent =
