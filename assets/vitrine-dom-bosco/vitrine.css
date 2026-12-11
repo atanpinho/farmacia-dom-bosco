@@ -274,6 +274,15 @@
     object-position: center;
 }
 
+.db-vitrine-art img {
+    cursor: zoom-in;
+}
+
+.db-vitrine-art img:focus-visible {
+    outline: 3px solid #b79a62;
+    outline-offset: 3px;
+}
+
 .db-vitrine-cardbody {
     display: flex;
     flex: 1;
@@ -359,10 +368,11 @@
 /* Atalho permanente para reabrir a vitrine */
 .db-vitrine-reopen {
     position: fixed;
-    right: 24px;
-    left: auto;
-    bottom: 20px;
+    left: 24px;
+    right: auto;
+    bottom: 24px;
     z-index: 99980;
+    max-width: calc(100vw - 48px);
     display: none;
     align-items: center;
     gap: 11px;
@@ -433,20 +443,9 @@
 }
 
 @keyframes db-vitrine-pulse {
-    0% {
-        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
-                    0 0 0 0 rgba(209, 174, 98, .38);
-    }
-
-    65% {
-        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
-                    0 0 0 10px rgba(209, 174, 98, 0);
-    }
-
-    100% {
-        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
-                    0 0 0 0 rgba(209, 174, 98, 0);
-    }
+    0% { box-shadow: 0 9px 28px rgba(16, 47, 36, .28), 0 0 0 0 rgba(209, 174, 98, .38); }
+    65% { box-shadow: 0 9px 28px rgba(16, 47, 36, .28), 0 0 0 10px rgba(209, 174, 98, 0); }
+    100% { box-shadow: 0 9px 28px rgba(16, 47, 36, .28), 0 0 0 0 rgba(209, 174, 98, 0); }
 }
 
 /* Detalhes do produto */
@@ -511,6 +510,69 @@
 
 .db-vitrine-detail-actions a:hover {
     background: #143522;
+}
+
+/* Ampliação da fotografia do produto */
+.db-vitrine-lightbox {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 54px 24px 24px;
+    background: rgba(0, 0, 0, .92);
+}
+
+.db-vitrine-lightbox.is-open {
+    display: flex;
+}
+
+.db-vitrine-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .45);
+}
+
+.db-vitrine-lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    z-index: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font: 400 1.8rem/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.db-vitrine-lightbox-close:hover {
+    background: rgba(255, 255, 255, .24);
+}
+
+/* O botão de fechar da vitrine permanece acima da janela da foto. */
+.db-vitrine-close {
+    position: relative;
+    z-index: 12;
+}
+
+/* Mantém o botão Nossa Vitrine no lado direito, abaixo dos demais botões. */
+#db-vitrine-root .db-vitrine-reopen {
+    position: fixed !important;
+    left: auto !important;
+    right: 24px !important;
+    bottom: 24px !important;
+    z-index: 99980 !important;
 }
 
 body.db-vitrine-aberta {
@@ -605,10 +667,11 @@ body.db-vitrine-aberta {
         font-size: .66rem;
     }
 
-    .db-vitrine-reopen {
-        right: 14px;
-        left: auto;
-        bottom: 15px;
+    #db-vitrine-root .db-vitrine-reopen {
+        left: auto !important;
+        right: 14px !important;
+        bottom: 16px !important;
+        max-width: calc(100vw - 28px);
         min-height: 60px;
         gap: 9px;
         padding: 8px 12px 8px 9px;
@@ -632,6 +695,20 @@ body.db-vitrine-aberta {
     .db-vitrine-detailbox {
         padding: 20px;
     }
+
+    .db-vitrine-lightbox {
+        padding: 58px 12px 16px;
+    }
+
+    .db-vitrine-lightbox img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .db-vitrine-lightbox-close {
+        top: 10px;
+        right: 12px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -639,5 +716,69 @@ body.db-vitrine-aberta {
     .db-vitrine-reopen {
         transition: none;
         animation: none;
+    }
+}
+
+/* =========================================================
+   ACABAMENTO FINAL — FOTO AMPLIADA
+   Janela verde, proporcional e com controles corretos.
+========================================================= */
+
+#db-vitrine-root .db-vitrine-lightbox {
+    inset: 24px;
+    z-index: 10;
+    padding: 64px 30px 30px;
+    border: 1px solid rgba(209, 174, 98, .65);
+    border-radius: 18px;
+    background: rgba(16, 47, 36, .97);
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .35);
+}
+
+#db-vitrine-root .db-vitrine-lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 760px);
+    max-height: min(100%, 650px);
+    object-fit: contain;
+    border: 1px solid rgba(209, 174, 98, .28);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+}
+
+#db-vitrine-root .db-vitrine-lightbox-close {
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+    width: 42px;
+    height: 42px;
+    border-color: rgba(209, 174, 98, .7);
+    background: rgba(209, 174, 98, .14);
+    color: #f1ebdd;
+}
+
+/* O botão de fechar da vitrine fica oculto durante a ampliação.
+   Assim, somente o botão da janela da fotografia aparece. */
+#db-vitrine-root .db-vitrine-window:has(.db-vitrine-lightbox.is-open)
+.db-vitrine-hero .db-vitrine-close {
+    visibility: hidden;
+}
+
+/* Não mostrar os botões "Ver informações" sobre a foto ampliada. */
+#db-vitrine-root .db-vitrine-window:has(.db-vitrine-lightbox.is-open)
+.db-vitrine-card-action {
+    visibility: hidden;
+}
+
+@media (max-width: 580px) {
+    #db-vitrine-root .db-vitrine-lightbox {
+        inset: 12px;
+        padding: 58px 12px 16px;
+        border-radius: 14px;
+    }
+
+    #db-vitrine-root .db-vitrine-lightbox img {
+        max-width: 100%;
+        max-height: 100%;
     }
 }
