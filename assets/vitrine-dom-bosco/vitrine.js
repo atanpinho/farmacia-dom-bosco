@@ -52,6 +52,10 @@
             <div class="db-vitrine-detail-actions"><a id="dbVitrineWhatsApp" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a><button type="button" id="dbVitrineDetailClose">Voltar ao catálogo</button></div>
           </article>
         </div>
+        <div class="db-vitrine-lightbox" id="dbVitrineLightbox" aria-hidden="true">
+          <button class="db-vitrine-lightbox-close" id="dbVitrineLightboxClose" type="button" aria-label="Fechar imagem ampliada">×</button>
+          <img id="dbVitrineLightboxImage" src="" alt="">
+        </div>
       </section>
     </div>
     <button class="db-vitrine-reopen" id="dbVitrineReopen" type="button" aria-label="Abrir vitrine de produtos">
@@ -68,6 +72,7 @@
   let mostrandoTodos = false;
   let ultimoFoco = null;
   let ultimoAcionadorDetalhe = null;
+  let ultimaImagemAcionada = null;
 
   function abrirVitrine() {
     ultimoFoco = document.activeElement;
@@ -109,6 +114,25 @@
     }
   }
 
+  function ampliarImagem(imagem) {
+    if (!imagem || !imagem.src) return;
+    ultimaImagemAcionada = imagem;
+    $('dbVitrineLightboxImage').src = imagem.src;
+    $('dbVitrineLightboxImage').alt = imagem.alt || 'Imagem ampliada do produto';
+    $('dbVitrineLightbox').classList.add('is-open');
+    $('dbVitrineLightbox').setAttribute('aria-hidden', 'false');
+    $('dbVitrineLightboxClose').focus({ preventScroll: true });
+  }
+
+  function fecharImagemAmpliada() {
+    $('dbVitrineLightbox').classList.remove('is-open');
+    $('dbVitrineLightbox').setAttribute('aria-hidden', 'true');
+    $('dbVitrineLightboxImage').removeAttribute('src');
+    if (ultimaImagemAcionada && typeof ultimaImagemAcionada.focus === 'function') {
+      ultimaImagemAcionada.focus({ preventScroll: true });
+    }
+  }
+
   function criarCartao(produto) {
     const card = document.createElement('article');
     card.className = 'db-vitrine-card';
@@ -121,6 +145,9 @@
       foto.alt = `Fotografia de ${produto.name}`;
       foto.loading = 'lazy';
       foto.decoding = 'async';
+      foto.tabIndex = 0;
+      foto.setAttribute('role', 'button');
+      foto.setAttribute('aria-label', `Ampliar imagem de ${produto.name}`);
       foto.addEventListener('error', () => arte.remove(), { once: true });
       arte.append(foto);
     }
@@ -198,6 +225,21 @@
     renderizar();
   }
 
+  grid.addEventListener('click', evento => {
+    const imagem = evento.target.closest('.db-vitrine-art img');
+    if (imagem) ampliarImagem(imagem);
+  });
+  grid.addEventListener('keydown', evento => {
+    const imagem = evento.target.closest('.db-vitrine-art img');
+    if (imagem && (evento.key === 'Enter' || evento.key === ' ')) {
+      evento.preventDefault();
+      ampliarImagem(imagem);
+    }
+  });
+  $('dbVitrineLightboxClose').addEventListener('click', fecharImagemAmpliada);
+  $('dbVitrineLightbox').addEventListener('click', evento => {
+    if (evento.target === $('dbVitrineLightbox')) fecharImagemAmpliada();
+  });
   $('.db-vitrine-close').addEventListener('click', fecharVitrine);
   $('dbVitrineReopen').addEventListener('click', abrirVitrine);
   $('dbVitrineSeeAll').addEventListener('click', () => { mostrandoTodos = true; renderizar(); $('dbVitrineSearch').focus(); });
@@ -209,14 +251,22 @@
     if (!overlay.classList.contains('is-open')) return;
 
     if (evento.key === 'Escape') {
-      if ($('dbVitrineDetail').classList.contains('is-open')) fecharDetalhe();
+      if ($('dbVitrineLightbox').classList.contains('is-open')) fecharImagemAmpliada();
+      else if ($('dbVitrineDetail').classList.contains('is-open')) fecharDetalhe();
       else fecharVitrine();
       return;
     }
 
     if (evento.key !== 'Tab') return;
+    const imagemAmpliada = $('dbVitrineLightbox').classList.contains('is-open');
     const detalheAberto = $('dbVitrineDetail').classList.contains('is-open');
-    const areaFoco = detalheAberto ? $('dbVitrineDetail').querySelector('.db-vitrine-detailbox') : $('.db-vitrine-window');
+    // Com a imagem ampliada, os controles da vitrine continuam disponíveis.
+    // Por isso, o foco percorre a janela inteira, e não apenas o botão de fechar.
+    const areaFoco = imagemAmpliada
+      ? $('.db-vitrine-window')
+      : detalheAberto
+        ? $('dbVitrineDetail').querySelector('.db-vitrine-detailbox')
+        : $('.db-vitrine-window');
     const focaveis = [...areaFoco.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
       .filter(elemento => elemento.getClientRects().length > 0);
     if (!focaveis.length) {
