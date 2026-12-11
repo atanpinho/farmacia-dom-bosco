@@ -748,6 +748,7 @@ if (botaoVoltarTopo) {
 
     let leituraAtiva = false;
 
+
     /* =====================================================
        15.1. RECUPERA AS CONFIGURAÇÕES SALVAS
     ===================================================== */
@@ -776,7 +777,7 @@ if (botaoVoltarTopo) {
 
 
     /* =====================================================
-       15.2. ESTILOS DO PAINEL
+       15.2. ESTILOS DO PAINEL E ALINHAMENTO DOS BOTÕES
     ===================================================== */
 
     const estilos = document.createElement("style");
@@ -785,12 +786,16 @@ if (botaoVoltarTopo) {
 
     estilos.textContent = `
 
-        /* BOTÃO PRINCIPAL */
+        /* =================================================
+           ALINHAMENTO DOS BOTÕES FLUTUANTES
+           DESKTOP
+        ================================================= */
 
         #botao-acessibilidade {
             position: fixed;
-            left: 22px;
-            bottom: 24px;
+            right: 25px;
+            left: auto;
+            bottom: 232px;
             z-index: 1050;
             width: 54px;
             height: 54px;
@@ -819,13 +824,32 @@ if (botaoVoltarTopo) {
         }
 
 
-        /* PAINEL */
+        /* WHATSAPP */
+
+        .floating-whatsapp {
+            right: 25px;
+            bottom: 160px;
+        }
+
+
+        /* VOLTAR AO TOPO */
+
+        .floating-top-button {
+            right: 31px;
+            bottom: 98px;
+        }
+
+
+        /* =================================================
+           PAINEL DE ACESSIBILIDADE
+        ================================================= */
 
         #painel-acessibilidade {
             position: fixed;
             z-index: 1051;
-            left: 22px;
-            bottom: 90px;
+            right: 22px;
+            left: auto;
+            bottom: 298px;
             width: min(360px, calc(100vw - 32px));
             max-height: min(75vh, 680px);
             overflow-y: auto;
@@ -1167,21 +1191,36 @@ if (botaoVoltarTopo) {
         }
 
 
-        /* RESPONSIVIDADE */
+        /* =================================================
+           RESPONSIVIDADE
+           ALINHAMENTO DOS BOTÕES NO CELULAR
+        ================================================= */
 
         @media (max-width: 576px) {
 
             #botao-acessibilidade {
-                left: 14px;
-                bottom: 18px;
+                right: 19px;
+                left: auto;
+                bottom: 217px;
                 width: 48px;
                 height: 48px;
                 font-size: 24px;
             }
 
+            .floating-whatsapp {
+                right: 17px;
+                bottom: 149px;
+            }
+
+            .floating-top-button {
+                right: 23px;
+                bottom: 87px;
+            }
+
             #painel-acessibilidade {
-                left: 10px;
-                bottom: 76px;
+                right: 10px;
+                left: auto;
+                bottom: 277px;
                 width: calc(100vw - 20px);
                 max-height: 72vh;
                 padding: 16px;
