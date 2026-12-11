@@ -1,0 +1,20 @@
+IMAGENS DE REFERÊNCIA — FARMÁCIA HOMEOPÁTICA DOM BOSCO
+
+Este pacote reúne os materiais visuais que já estão disponíveis para o projeto.
+
+1) referencias/catalogo-linholev/paginas/
+   Páginas do catálogo LinhoLEV renderizadas em boa resolução. São referências para identificar produtos, embalagens e linhas. Não são arquivos fotográficos originais isolados.
+
+2) referencias/catalogo-linholev/visao-geral-catalogo.jpg
+   Imagem de visão geral/contato do catálogo recebida anteriormente.
+
+3) referencias/site/referencia-visual-site.png
+   Captura de referência do site. Serve para orientar identidade e composição; não é o logotipo nem uma foto original para reutilização como produto.
+
+4) referencias/produtos-almeida-prado/
+   Pasta reservada para imagens oficiais Almeida Prado. O arquivo Excel disponível contém o portfólio, mas não foi identificado nele um conjunto de fotografias originais extraíveis com segurança. Não incluí imagens genéricas ou inventadas.
+
+IMPORTANTE
+- Não renomeie os arquivos das páginas do catálogo.
+- Estas imagens são referências para montagem e conferência. Para usar fotografias individuais de produto no site, vamos aproveitar imagens oficiais identificáveis, sem trocar por imagens genéricas.
+- O logotipo original e as fotografias do carrossel/hero do site não estão neste pacote; os caminhos que aparecem no HTML não significam que os arquivos de imagem estejam disponíveis aqui.
