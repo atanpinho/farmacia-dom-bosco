@@ -54,7 +54,11 @@
         </div>
       </section>
     </div>
-    <button class="db-vitrine-reopen" id="dbVitrineReopen" type="button">Conheça nossos produtos</button>`;
+    <button class="db-vitrine-reopen" id="dbVitrineReopen" type="button" aria-label="Abrir vitrine de produtos">
+      <span class="db-vitrine-reopen-icon" aria-hidden="true">✿</span>
+      <span class="db-vitrine-reopen-copy"><strong>NOSSA VITRINE</strong><small>Descubra nossos produtos</small></span>
+      <span class="db-vitrine-reopen-arrow" aria-hidden="true">↗</span>
+    </button>`;
   document.body.appendChild(raiz);
 
   const $ = seletor => raiz.querySelector(seletor.startsWith("#") || seletor.startsWith(".") ? seletor : `#${seletor}`);
