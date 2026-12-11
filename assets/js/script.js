@@ -793,9 +793,9 @@ if (botaoVoltarTopo) {
 
         #botao-acessibilidade {
             position: fixed;
-            right: 25px;
-            left: auto;
-            bottom: 232px;
+            right: auto;
+            left: 25px;
+            bottom: 100px;
             z-index: 1050;
             width: 54px;
             height: 54px;
@@ -842,17 +842,19 @@ if (botaoVoltarTopo) {
 
         /* =================================================
            PAINEL DE ACESSIBILIDADE
+           ALINHADO AO BOTÃO NO LADO ESQUERDO
         ================================================= */
 
         #painel-acessibilidade {
             position: fixed;
             z-index: 1051;
-            right: 22px;
-            left: auto;
-            bottom: 298px;
-            width: min(360px, calc(100vw - 32px));
+            right: auto;
+            left: 25px;
+            bottom: 166px;
+            width: min(360px, calc(100vw - 50px));
             max-height: min(75vh, 680px);
             overflow-y: auto;
+            overscroll-behavior: contain;
             padding: 20px;
             border: 1px solid #D1AE62;
             border-radius: 16px;
@@ -1199,9 +1201,9 @@ if (botaoVoltarTopo) {
         @media (max-width: 576px) {
 
             #botao-acessibilidade {
-                right: 19px;
-                left: auto;
-                bottom: 217px;
+                right: auto;
+                left: 19px;
+                bottom: 100px;
                 width: 48px;
                 height: 48px;
                 font-size: 24px;
@@ -1218,11 +1220,11 @@ if (botaoVoltarTopo) {
             }
 
             #painel-acessibilidade {
-                right: 10px;
-                left: auto;
-                bottom: 277px;
+                right: auto;
+                left: 10px;
+                bottom: 158px;
                 width: calc(100vw - 20px);
-                max-height: 72vh;
+                max-height: calc(100vh - 180px);
                 padding: 16px;
             }
 
