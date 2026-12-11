@@ -1,3 +1,4 @@
+
 /* =========================================================
    FARMÁCIA HOMEOPÁTICA DOM BOSCO
    VITRINE INDEPENDENTE — ESTILOS ISOLADOS
@@ -355,28 +356,97 @@
     font-size: .76rem;
 }
 
-/* Botão para reabrir */
+/* Atalho permanente para reabrir a vitrine */
 .db-vitrine-reopen {
     position: fixed;
-    right: auto;
-    bottom: 22px;
-    left: 22px;
+    right: 24px;
+    left: auto;
+    bottom: 20px;
     z-index: 99980;
     display: none;
-    padding: 13px 18px;
-    border: 0;
-    border-radius: 999px;
-    background: #214b35;
-    color: #fff;
-    box-shadow: 0 8px 24px #0003;
+    align-items: center;
+    gap: 11px;
+    min-height: 66px;
+    padding: 10px 17px 10px 12px;
+    border: 1px solid #d1ae62;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #173d2e 0%, #102f24 100%);
+    color: #f1ebdd;
+    box-shadow: 0 9px 28px rgba(16, 47, 36, .28), 0 0 0 0 rgba(209, 174, 98, .38);
     font-family: inherit;
-    font-size: .9rem;
-    font-weight: 600;
+    text-align: left;
     cursor: pointer;
+    animation: db-vitrine-pulse 2.8s ease-out infinite;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .db-vitrine-reopen.is-visible {
-    display: block;
+    display: inline-flex;
+}
+
+.db-vitrine-reopen:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 32px rgba(16, 47, 36, .34), 0 0 0 3px rgba(209, 174, 98, .16);
+}
+
+.db-vitrine-reopen:focus-visible {
+    outline: 3px solid #d1ae62;
+    outline-offset: 4px;
+}
+
+.db-vitrine-reopen-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #d1ae62;
+    color: #173d2e;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.db-vitrine-reopen-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.db-vitrine-reopen-copy strong {
+    color: #d1ae62;
+    font-size: .76rem;
+    letter-spacing: .12em;
+}
+
+.db-vitrine-reopen-copy small {
+    color: #f1ebdd;
+    font-size: .75rem;
+    font-weight: 400;
+}
+
+.db-vitrine-reopen-arrow {
+    margin-left: 4px;
+    color: #d1ae62;
+    font-size: 1.25rem;
+}
+
+@keyframes db-vitrine-pulse {
+    0% {
+        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
+                    0 0 0 0 rgba(209, 174, 98, .38);
+    }
+
+    65% {
+        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
+                    0 0 0 10px rgba(209, 174, 98, 0);
+    }
+
+    100% {
+        box-shadow: 0 9px 28px rgba(16, 47, 36, .28),
+                    0 0 0 0 rgba(209, 174, 98, 0);
+    }
 }
 
 /* Detalhes do produto */
@@ -536,8 +606,27 @@ body.db-vitrine-aberta {
     }
 
     .db-vitrine-reopen {
-        bottom: 14px;
-        left: 14px;
+        right: 14px;
+        left: auto;
+        bottom: 15px;
+        min-height: 60px;
+        gap: 9px;
+        padding: 8px 12px 8px 9px;
+    }
+
+    .db-vitrine-reopen-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .db-vitrine-reopen-copy strong {
+        font-size: .69rem;
+    }
+
+    .db-vitrine-reopen-copy small {
+        font-size: .68rem;
     }
 
     .db-vitrine-detailbox {
@@ -546,7 +635,9 @@ body.db-vitrine-aberta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .db-vitrine-card {
+    .db-vitrine-card,
+    .db-vitrine-reopen {
         transition: none;
+        animation: none;
     }
 }
